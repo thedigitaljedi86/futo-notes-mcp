@@ -162,7 +162,8 @@ export class Vault {
     const [oid, meta] = this.findByPath(notePath);
     const cc = this.collCache;
     if (oid && meta) {
-      const obj = await this.client.updateNoteObject(this.cid!, oid, meta.version, ciphertext);
+      // The server's update guard takes the new version (current + 1); deletes take the current one.
+      const obj = await this.client.updateNoteObject(this.cid!, oid, meta.version + 1, ciphertext);
       cc.objects[oid] = { version: Number(obj.version), blob_key: obj.blob_key!, path: notePath };
       await saveCache(this.cache);
       return 'updated';
