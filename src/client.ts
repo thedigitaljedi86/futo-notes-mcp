@@ -104,8 +104,9 @@ export class FutoClient {
     return data.object;
   }
 
-  async updateNoteObject(cid: string, oid: string, version: number, ciphertext: Buffer): Promise<FutoObject> {
-    const res = await this.request(`/api/collections/${cid}/blob-objects/${oid}?version=${version}`, {
+  /** `newVersion` is the version the note gets, i.e. its current version + 1. */
+  async updateNoteObject(cid: string, oid: string, newVersion: number, ciphertext: Buffer): Promise<FutoObject> {
+    const res = await this.request(`/api/collections/${cid}/blob-objects/${oid}?version=${newVersion}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/octet-stream',
